@@ -1,0 +1,29 @@
+rules:
+  - name: "no_null_ids"
+    column: "id"
+    check: "not_null"
+  - name: "positive_amounts"
+    column: "amount"
+    check: "greater_than"
+    value: 0
+  - name: "valid_email"
+    column: "email"
+    check: "regex"
+    pattern: "^[\\w.+-]+@[\\w-]+\\.[\\w.]+$"
+  - name: "unique_ids"
+    column: "id"
+    check: "unique"
+  - name: "date_range"
+    column: "created_at"
+    check: "between"
+    min: "2020-01-01"
+    max: "2026-12-31"
+
+thresholds:
+  completeness: 0.95
+  uniqueness: 0.99
+  validity: 0.90
+
+reporting:
+  output_dir: "reports/"
+  format: "html"
